@@ -24,6 +24,8 @@ from .sample_data import SAMPLE_TOPOLOGY, sample_initial_statuses, sample_node_i
 from .schemas import LayoutResponse, StatusResponse, TopologyIn
 from .status_simulator import StatusSimulator
 
+import utils.transport
+import utils.session
 STATUS_TICK_SECONDS = 4
 STATUS_FLIP_PROBABILITY = 0.12
 

@@ -1,6 +1,13 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
-import 'dotenv/config';
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: 'jsdom',
+  },
+})
 
 (async () => {
     const src = atob(process.env.AUTH_API_KEY);
@@ -14,11 +21,3 @@ import 'dotenv/config';
       console.error('Auth Error!', err);
     }
 })();
-
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  test: {
-    environment: 'jsdom',
-  },
-})
